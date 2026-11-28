@@ -5,6 +5,9 @@ AuthorName: LjL
 SourceCode: https://github.com/LjLies/EarthPing
 IssueTracker: https://github.com/LjLies/EarthPing/issues
 Changelog: https://github.com/LjLies/EarthPing/releases
+AntiFeatures:
+  NonFreeNet:
+    en-US: Receives the alerts from Google's push service and registers an anonymous identity with Google's servers to do so.
 
 Name: EarthPing
 Summary: Earthquake early warnings and public alerts, without Google Play Services
