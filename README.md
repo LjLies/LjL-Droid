@@ -6,6 +6,7 @@ An F-Droid repository for LjL's Android apps:
 |---|---|
 | [EarthPing](https://github.com/LjLies/EarthPing) | `io.github.ljlies.earthping` |
 | [WakeBridge](https://github.com/LjLies/WakeBridge) | `io.github.ljlies.wakebridge` |
+| [TrasportaMi](https://github.com/LjLies/TrasportaMi) (beta only, for now) | `io.github.ljlies.trasportami` |
 
 **Repository address:** <https://ljlies.github.io/LjL-Droid/repo>
 
@@ -49,5 +50,10 @@ to the archive repository.
 
 1. Give the app the same signing and release steps as the others.
 2. Add its repository to [`apps.yml`](apps.yml).
-3. Add `metadata/<applicationId>.yml`, copying an existing one. Texts and screenshots in the app's
-   own `fastlane/metadata/android/` take precedence over the ones there.
+3. Add `metadata/<applicationId>.yml`, copying an existing one. If the app has its own
+   `fastlane/metadata/android/`, leave out `Name`, `Summary` and `Description`: set here, they'd
+   replace the app's texts in every language.
+
+Pre-releases on GitHub go to F-Droid's Beta channel (installed only with "unstable updates" on),
+while their version code is above the newest normal release's. While an app has only
+pre-releases, none of its versions is suggested.

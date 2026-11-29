@@ -1,14 +1,18 @@
 # The apps in the repository: one GitHub repository each. LjL-Droid publishes the signed APKs
-# attached to each repository's GitHub Releases (drafts and pre-releases are skipped).
+# attached to each repository's GitHub Releases (drafts are skipped).
 #
 #   repo:  owner/name on GitHub
-#   keep:  how many of the newest releases to offer (default 3; older ones stay downloadable
-#          from GitHub, just not from F-Droid)
+#   keep:  how many of the newest normal releases to offer (default 3; older ones stay
+#          downloadable from GitHub, just not from F-Droid)
+#   keep_prereleases:  how many of the newest pre-releases to offer, on F-Droid's Beta channel
+#          (default 1). Only pre-releases with a versionCode above the newest normal release's
+#          count. While an app has only pre-releases, none of them is suggested.
 #
 # Private repositories need the APPS_TOKEN secret (see README.md).
 apps:
   - repo: LjLies/EarthPing
   - repo: LjLies/WakeBridge
+  - repo: LjLies/TrasportaMi
   # Not published yet. To add it, uncomment this line and restore
   # metadata/io.github.ljlies.fryerclock.yml from Git history.
   # - repo: LjLies/fryer-clock
