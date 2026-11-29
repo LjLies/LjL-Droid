@@ -11,6 +11,11 @@ For each app's newest release, also copies the app's fastlane metadata (fastlane
 metadata/<applicationId>/<locale>/, where `fdroid update` picks it up. Texts found there take
 precedence over the ones in metadata/<applicationId>.yml.
 
+GitHub pre-releases are offered too, but only while they're newer than the app's newest normal
+release, and never as the suggested version: CurrentVersionCode is set to the newest normal
+release, and fdroid update puts anything above it in the Beta channel, which phones only install
+with F-Droid's "unstable updates" setting on.
+
 Needs GH_TOKEN (any token that can read the repositories' releases).
 """
 
@@ -67,6 +72,15 @@ def copy_fastlane_metadata(repo, tag, apk):
         print(f"{repo} {tag}: {copied} fastlane metadata files")
 
 
+def suggest(app_id, version_code):
+    """Make version_code the app's suggested version, unless metadata/<id>.yml sets one."""
+    metadata = Path("metadata") / f"{app_id}.yml"
+    text = metadata.read_text() if metadata.exists() else ""
+    if "CurrentVersionCode" in (yaml.safe_load(text) or {}):
+        return
+    metadata.write_text(text.rstrip("\n") + f"\n\nCurrentVersionCode: {version_code}\n")
+
+
 def wanted(asset):
     """Release APKs only: a debug build can't update a release-signed install."""
     name = asset["name"].lower()
@@ -83,35 +97,45 @@ def main():
         repo = app["repo"]
         keep = int(app.get("keep", 3))
         try:
-            published = [r for r in releases(repo) if not r["draft"] and not r["prerelease"]]
+            published = [r for r in releases(repo) if not r["draft"]]
         except Exception as error:  # noqa: BLE001 - report and go on with the other apps
             print(f"::warning::{repo}: can't list releases ({error}). A private repository "
                   "needs the APPS_TOKEN secret.")
             problems += 1
             continue
+        published = [r for r in published if any(wanted(a) for a in r["assets"])]
         published.sort(key=lambda r: r["published_at"], reverse=True)
 
-        found = 0
-        for release in published:
-            apks = [a for a in release["assets"] if wanted(a)]
-            if not apks:
-                continue
-            found += 1
-            if found > keep:
-                break
+        # The newest `keep` normal releases, plus any pre-release newer than all of them
+        normal = [r for r in published if not r["prerelease"]]
+        newest_normal = normal[0]["published_at"] if normal else ""
+        chosen = normal[:keep] + [r for r in published
+                                  if r["prerelease"] and r["published_at"] > newest_normal]
+
+        found = len(chosen)
+        for release in chosen:
             date = datetime.fromisoformat(release["published_at"].replace("Z", "+00:00"))
-            for asset in apks:
+            for asset in [a for a in release["assets"] if wanted(a)]:
                 # Unique per release: some apps give every release's APK the same name.
                 filename = f"{repo.split('/')[1]}-{release['tag_name']}-{asset['name']}"
                 filename = filename.replace("/", "_")
                 target = REPO_DIR / filename
-                print(f"{repo} {release['tag_name']}: {asset['name']}")
+                kind = " (pre-release)" if release["prerelease"] else ""
+                print(f"{repo} {release['tag_name']}{kind}: {asset['name']}")
                 with request(asset["url"], accept="application/octet-stream") as response:
                     target.write_bytes(response.read())
                 os.utime(target, (date.timestamp(), date.timestamp()))
-                sources.append(f"{repo} {release['tag_name']} {asset['id']} {asset['updated_at']}")
-            if found == 1:  # the newest release
+                # The pre-release flag is in here so that ticking or unticking it on GitHub
+                # counts as a change and gets deployed.
+                sources.append(f"{repo} {release['tag_name']} {asset['id']} "
+                               f"{asset['updated_at']} prerelease={release['prerelease']}")
+            # Texts and screenshots come from the newest normal release (or the newest
+            # pre-release, while there's no normal one), which is also the suggested version.
+            if release is (normal[0] if normal else chosen[0]):
                 copy_fastlane_metadata(repo, release["tag_name"], target)
+                app_id, version_code, _ = common.get_apk_id(str(target))
+                if normal:
+                    suggest(app_id, version_code)
         if not found:
             print(f"::notice::{repo}: no release with a signed APK yet")
 
