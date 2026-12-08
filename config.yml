@@ -3,8 +3,10 @@
 repo_url: https://ljlies.github.io/LjL-Droid/repo
 repo_name: LjL-Droid
 repo_description: >-
-  LjL's Android apps: EarthPing and WakeBridge. Add this repository to F-Droid
-  (or Droid-ify, Neo Store) to get updates automatically.
+  LjL's Android apps: EarthPing and WakeBridge, plus TrasportaMi, Keyfob and
+  CheckLater, which are in beta for now (turn on "unstable updates" in F-Droid's
+  settings to see them). Add this repository to F-Droid (or Droid-ify, Neo Store)
+  to get updates automatically.
 
 # The repository's icon (LjL's GitHub avatar), shown in F-Droid's list of repositories.
 repo_icon: icon.png
