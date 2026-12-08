@@ -1,0 +1,13 @@
+Categories:
+  - Sports & Health
+License: GPL-3.0-or-later
+AuthorName: LjL
+SourceCode: https://github.com/LjLies/CheckLater
+IssueTracker: https://github.com/LjLies/CheckLater/issues
+Changelog: https://github.com/LjLies/CheckLater/releases
+
+# Name, summary, description and screenshots come from the app's fastlane/metadata/android/
+# (see scripts/fetch_releases.py): setting them here would override all its languages.
+
+# Only APKs signed with LjL's release key (CN=LjL) are published.
+AllowedAPKSigningKeys: d89130456f9839955a2ea4ba5999cb0fffd881c3933142803b950b8ee8bbf549
