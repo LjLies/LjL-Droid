@@ -8,6 +8,7 @@ An F-Droid repository for LjL's Android apps:
 | [WakeBridge](https://github.com/LjLies/WakeBridge) | `io.github.ljlies.wakebridge` |
 | [TrasportaMi](https://github.com/LjLies/TrasportaMi) (beta only, for now) | `io.github.ljlies.trasportami` |
 | [Keyfob](https://github.com/LjLies/TextRemote) (beta only, from its first release) | `io.github.ljlies.keyfob` |
+| [CheckLater](https://github.com/LjLies/CheckLater) (beta only, from its first release) | `io.github.ljlies.checklater` |
 
 **Repository address:** <https://ljlies.github.io/LjL-Droid/repo>
 
