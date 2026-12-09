@@ -13,6 +13,9 @@ An F-Droid repository for LjL's Android apps:
 
 **Repository address:** <https://ljlies.github.io/LjL-Droid/repo>
 
+Fair warning: if you are allergic to apps made with the help of AI, this repository is probably
+not your cup of tea.
+
 ## Installing on a phone
 
 1. Install [F-Droid](https://f-droid.org) (or Droid-ify, Neo Store, …).
@@ -52,8 +55,7 @@ to the archive repository.
 ## Adding an app
 
 1. Give the app the same signing and release steps as the others.
-   Its `CLAUDE.md` points to [docs/app-guidelines.md](docs/app-guidelines.md), the rules shared by
-   all the apps.
+   [docs/app-guidelines.md](docs/app-guidelines.md) has the rules shared by all the apps.
 2. Add its repository to [`apps.yml`](apps.yml).
 3. Add `metadata/<applicationId>.yml`, copying an existing one. Its `Name`, `Summary` and
    `Description` are only a fallback: when the app's release has its own
