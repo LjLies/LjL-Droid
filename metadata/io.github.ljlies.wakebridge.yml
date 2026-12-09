@@ -7,8 +7,8 @@ SourceCode: https://github.com/LjLies/WakeBridge
 IssueTracker: https://github.com/LjLies/WakeBridge/issues
 Changelog: https://github.com/LjLies/WakeBridge/releases
 
-# Until WakeBridge's next release, which brings its own fastlane/metadata/android/ texts: then
-# remove Name, Summary and Description here, as for the other apps.
+# Used only until a WakeBridge release has its own fastlane/metadata/android/ texts, which then
+# take over (scripts/fetch_releases.py ignores these). They can be removed after that release.
 Name: WakeBridge
 Summary: An alarm that wakes you after a set amount of actual sleep
 Description: |-

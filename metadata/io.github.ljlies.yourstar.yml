@@ -8,7 +8,7 @@ IssueTracker: https://github.com/LjLies/YourStar/issues
 Changelog: https://github.com/LjLies/YourStar/releases
 
 # Name, summary, description and screenshots come from the app's fastlane/metadata/android/
-# (19 languages; see scripts/fetch_releases.py): setting them here would override all of them.
+# (19 languages; see scripts/fetch_releases.py).
 
 # Only APKs signed with LjL's release key (CN=LjL) are published.
 AllowedAPKSigningKeys: d89130456f9839955a2ea4ba5999cb0fffd881c3933142803b950b8ee8bbf549

@@ -55,9 +55,9 @@ to the archive repository.
    Its `CLAUDE.md` points to [docs/app-guidelines.md](docs/app-guidelines.md), the rules shared by
    all the apps.
 2. Add its repository to [`apps.yml`](apps.yml).
-3. Add `metadata/<applicationId>.yml`, copying an existing one. If the app has its own
-   `fastlane/metadata/android/`, leave out `Name`, `Summary` and `Description`: set here, they'd
-   replace the app's texts in every language.
+3. Add `metadata/<applicationId>.yml`, copying an existing one. Its `Name`, `Summary` and
+   `Description` are only a fallback: when the app's release has its own
+   `fastlane/metadata/android/` texts, those are used instead, in all their languages.
 
 Pre-releases on GitHub go to F-Droid's Beta channel (installed only with "unstable updates" on),
 while their version code is above the newest normal release's. While an app has only

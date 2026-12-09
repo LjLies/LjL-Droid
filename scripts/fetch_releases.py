@@ -8,8 +8,10 @@ whether anything changed since the last deployment.
 
 For each app's newest release, also copies the app's fastlane metadata (fastlane/metadata/android/
 <locale>/: title, descriptions, changelogs, screenshots) from that release's tag into
-metadata/<applicationId>/<locale>/, where `fdroid update` picks it up. Texts found there take
-precedence over the ones in metadata/<applicationId>.yml.
+metadata/<applicationId>/<locale>/, where `fdroid update` picks it up. When the app has its own
+texts there, the Name, Summary and Description in metadata/<applicationId>.yml are dropped for the
+build (see use_fastlane_texts): fdroidserver would otherwise let them override the app's texts in
+every language. So they only serve as a fallback for an app whose release has no fastlane texts.
 
 GitHub pre-releases are offered too, but never as the suggested version: CurrentVersionCode is set
 to the newest normal release (or to 0 while an app has only pre-releases), and fdroid update puts
@@ -70,6 +72,22 @@ def copy_fastlane_metadata(repo, tag, apk):
         copied += 1
     if copied:
         print(f"{repo} {tag}: {copied} fastlane metadata files")
+        use_fastlane_texts(app_id, target)
+
+
+def use_fastlane_texts(app_id, target):
+    """Drop metadata/<id>.yml's own texts (in this build's copy) when fastlane provides them."""
+    texts = ("title.txt", "short_description.txt", "full_description.txt")
+    if not any(target.glob(f"*/{name}") for name in texts):
+        return
+    metadata = Path("metadata") / f"{app_id}.yml"
+    if not metadata.exists():
+        return
+    data = yaml.safe_load(metadata.read_text()) or {}
+    dropped = [key for key in ("Name", "Summary", "Description") if data.pop(key, None) is not None]
+    if dropped:
+        metadata.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+        print(f"  {app_id}: using the app's own texts, not {', '.join(dropped)} from {metadata}")
 
 
 def suggest(app_id, version_code):
