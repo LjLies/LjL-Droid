@@ -1,8 +1,7 @@
 # Guidelines for LjL's Android apps
 
-Shared by all the apps published in LjL-Droid. Each app's `CLAUDE.md` points here, so a rule
-that applies to every app is added here once, not to each app. Rules for one app only go in that
-app's own `CLAUDE.md`.
+Shared by all the apps published in LjL-Droid: a rule that applies to every app is written here
+once, not in each app. Rules for one app only go in that app's own repository.
 
 ## Store texts (fastlane/metadata/android/)
 
