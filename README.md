@@ -52,6 +52,8 @@ to the archive repository.
 ## Adding an app
 
 1. Give the app the same signing and release steps as the others.
+   Its `CLAUDE.md` points to [docs/app-guidelines.md](docs/app-guidelines.md), the rules shared by
+   all the apps.
 2. Add its repository to [`apps.yml`](apps.yml).
 3. Add `metadata/<applicationId>.yml`, copying an existing one. If the app has its own
    `fastlane/metadata/android/`, leave out `Name`, `Summary` and `Description`: set here, they'd
