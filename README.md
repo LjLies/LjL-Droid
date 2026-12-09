@@ -6,6 +6,7 @@ An F-Droid repository for LjL's Android apps:
 |---|---|
 | [EarthPing](https://github.com/LjLies/EarthPing) | `io.github.ljlies.earthping` |
 | [WakeBridge](https://github.com/LjLies/WakeBridge) | `io.github.ljlies.wakebridge` |
+| [YourStar](https://github.com/LjLies/YourStar) | `io.github.ljlies.yourstar` |
 | [TrasportaMi](https://github.com/LjLies/TrasportaMi) (beta only, for now) | `io.github.ljlies.trasportami` |
 | [Keyfob](https://github.com/LjLies/TextRemote) (beta only, for now) | `io.github.ljlies.keyfob` |
 | [CheckLater](https://github.com/LjLies/CheckLater) (beta only, for now) | `io.github.ljlies.checklater` |

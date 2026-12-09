@@ -15,6 +15,7 @@ apps:
   - repo: LjLies/TrasportaMi
   - repo: LjLies/TextRemote   # the Keyfob app
   - repo: LjLies/CheckLater
+  - repo: LjLies/YourStar
   # Not published yet. To add it, uncomment this line and restore
   # metadata/io.github.ljlies.fryerclock.yml from Git history.
   # - repo: LjLies/fryer-clock
