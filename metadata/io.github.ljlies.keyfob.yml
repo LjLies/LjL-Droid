@@ -3,9 +3,9 @@ Categories:
   - Connectivity
 License: GPL-3.0-or-later
 AuthorName: LjL
-SourceCode: https://github.com/LjLies/TextRemote
-IssueTracker: https://github.com/LjLies/TextRemote/issues
-Changelog: https://github.com/LjLies/TextRemote/releases
+SourceCode: https://github.com/LjLies/Keyfob
+IssueTracker: https://github.com/LjLies/Keyfob/issues
+Changelog: https://github.com/LjLies/Keyfob/releases
 
 # Name, summary, description and screenshots come from the app's fastlane/metadata/android/
 # (see scripts/fetch_releases.py): setting them here would override all its languages.
