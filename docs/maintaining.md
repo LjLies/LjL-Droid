@@ -79,6 +79,10 @@ The second command asks for the keystore's password, so it never ends up in the 
 Then add the key's fingerprint to `AllowedAPKSigningKeys` in the app's `metadata/<id>.yml`
 (copy it from an existing one: it's the same key).
 
+The full story (creating and backing up the key, the Gradle and workflow setup) is in
+[release-signing.md](https://github.com/LjLies/android-development/blob/main/docs/release-signing.md)
+in LjLies/android-development.
+
 ## When an update is refused
 
 An app installed earlier from a **debug** build has a different signature, and Android refuses the
