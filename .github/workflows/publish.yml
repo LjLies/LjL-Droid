@@ -68,7 +68,7 @@ jobs:
           FDROID_KEYSTORE: ${{ secrets.FDROID_KEYSTORE }}
         run: |
           if [ -z "$FDROID_KEYSTORE" ]; then
-            echo "::error::The FDROID_KEYSTORE and FDROID_KEYSTORE_PASS secrets are missing (see README.md)."
+            echo "::error::The FDROID_KEYSTORE and FDROID_KEYSTORE_PASS secrets are missing (see docs/maintaining.md)."
             exit 1
           fi
           echo "$FDROID_KEYSTORE" | base64 -d > "$RUNNER_TEMP/fdroid.p12"

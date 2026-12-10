@@ -1,5 +1,5 @@
 # fdroidserver configuration. The signing key and its password come from the repository secrets
-# (see README.md), so nothing here is secret.
+# (see docs/maintaining.md), so nothing here is secret.
 repo_url: https://ljlies.github.io/LjL-Droid/repo
 repo_name: LjL-Droid
 repo_description: >-

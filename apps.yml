@@ -8,7 +8,7 @@
 #          (default 1). Only pre-releases with a versionCode above the newest normal release's
 #          count. While an app has only pre-releases, none of them is suggested.
 #
-# Private repositories need the APPS_TOKEN secret (see README.md).
+# Private repositories need the APPS_TOKEN secret (see docs/maintaining.md).
 apps:
   - repo: LjLies/EarthPing
   - repo: LjLies/WakeBridge
