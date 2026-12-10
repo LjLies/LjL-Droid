@@ -8,6 +8,8 @@ Changelog: https://github.com/LjLies/EarthPing/releases
 AntiFeatures:
   NonFreeNet:
     en-US: Receives the alerts from Google's push service and registers an anonymous identity with Google's servers to do so.
+  TetheredNet:
+    en-US: Only works with the alerts Google sends; it can't use another earthquake alert service.
 
 # Name, summary, description and screenshots come from the app's fastlane/metadata/android/
 # (see scripts/fetch_releases.py).
