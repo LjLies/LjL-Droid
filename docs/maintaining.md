@@ -60,6 +60,25 @@ The repository key is what the phones trust, separate from the apps' release key
 up with the release key: if it's lost, a new key means everyone has to remove the repository from
 F-Droid and add it again (the apps stay installed and keep updating).
 
+### Each app's release key
+
+Every app is signed with the same release key (`~/android-keys/release.jks`, alias `release`),
+and its build workflow reads it from two secrets in **the app's own repository**. Without them the
+release APK comes out unsigned and no release is published. For a new app, replace `APP` with its
+repository name:
+
+```bash
+base64 -w0 ~/android-keys/release.jks | gh secret set RELEASE_KEYSTORE --repo LjLies/APP
+```
+
+```bash
+gh secret set RELEASE_STORE_PASSWORD --repo LjLies/APP
+```
+
+The second command asks for the keystore's password, so it never ends up in the shell history.
+Then add the key's fingerprint to `AllowedAPKSigningKeys` in the app's `metadata/<id>.yml`
+(copy it from an existing one: it's the same key).
+
 ## When an update is refused
 
 An app installed earlier from a **debug** build has a different signature, and Android refuses the
