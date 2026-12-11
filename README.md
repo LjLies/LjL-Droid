@@ -10,6 +10,7 @@ An F-Droid repository for LjL's Android apps:
 | [TrasportaMi](https://github.com/LjLies/TrasportaMi) (beta only, for now) | `io.github.ljlies.trasportami` |
 | [Keyfob](https://github.com/LjLies/Keyfob) (beta only, for now) | `io.github.ljlies.keyfob` |
 | [CheckLater](https://github.com/LjLies/CheckLater) (beta only, for now) | `io.github.ljlies.checklater` |
+| [InnerMonologue](https://github.com/LjLies/InnerMonologue) (beta only, for now) | `io.github.ljlies.innermonologue` |
 
 **Repository address:** <https://ljlies.github.io/LjL-Droid/repo>
 
