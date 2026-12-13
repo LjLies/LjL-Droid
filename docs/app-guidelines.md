@@ -26,6 +26,30 @@ deciding whether to install the app:
   ask about (supported devices, which data sources) belong in it.
 - The summary is at most 80 characters and has no full stop.
 
+## README
+
+The README is for people deciding whether to use the app, not a record of how it was built.
+They want, in this order:
+
+1. What the app does: a sentence or two, and the screenshots.
+2. How to install it (LjL-Droid, or the APK from the releases).
+3. How to use it, as far as a user needs to know: the screens, what a tap or swipe does, where
+   a setting is.
+4. The caveats: permissions and why, what is sent where, what access a sign-in or token grants,
+   limitations, "not affiliated with…".
+
+Leave out how it works inside: API endpoints, index and file formats, timings, retry and
+refresh logic, thresholds, client IDs. That belongs in code comments. If a technical detail is
+worth keeping for contributors, put it in a short section at the end, after everything users
+need.
+
+Leave out how the app is released and where the keys and secrets are kept. That is the same for
+every app and is in LjL-Droid (`docs/maintaining.md`) and here. A short "Building" section is
+fine.
+
+Don't write status that goes stale ("pre-releases for now", "once it's added to LjL-Droid").
+The same rules as for store texts apply: no selling, say each thing once.
+
 ## Releases
 
 - Each app's `.github/workflows/build.yml` builds every push and publishes a GitHub Release
