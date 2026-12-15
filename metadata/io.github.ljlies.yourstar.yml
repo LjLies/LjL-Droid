@@ -9,7 +9,7 @@ Changelog: https://github.com/LjLies/YourStar/releases
 
 AntiFeatures:
   NonFreeNet:
-    en-US: Stars repositories on GitHub and gitlab.com through their non-free services. Looks up on GitHub, GitLab or Codeberg the repository of every installed app with one there.
+    en-US: Stars repositories on GitHub and gitlab.com through their non-free services. Looks up on GitHub, GitLab or Codeberg the repository of every installed app.
 
 # Name, summary, description and screenshots come from the app's fastlane/metadata/android/
 # (19 languages; see scripts/fetch_releases.py).
