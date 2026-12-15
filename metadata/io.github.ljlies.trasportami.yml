@@ -7,7 +7,7 @@ IssueTracker: https://github.com/LjLies/TrasportaMi/issues
 Changelog: https://github.com/LjLies/TrasportaMi/releases
 AntiFeatures:
   NonFreeNet:
-    en-US: Gets live waiting times for buses and trams, and live train departures and delays, from the transport operators' non-free online services.
+    en-US: Gets live waiting times, train departures and delays, line status and notices from ATM's, Trenord's and ViaggiaTreno's non-free online services.
 
 # Name, summary, description and screenshots come from the app's fastlane/metadata/android/
 # (see scripts/fetch_releases.py).
