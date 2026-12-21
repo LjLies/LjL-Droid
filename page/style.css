@@ -37,9 +37,10 @@ h1 img{width:100%;max-width:500px}
 .rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ring);stroke-width:.5}
 .qr{position:absolute;inset:27%;display:flex;flex-direction:column;justify-content:center;background:#fff;color:#0d3b40;border-radius:12%;padding:3% 3% 2%;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
 .qr svg{width:86%;margin:0 auto 4px}
-.orbit{position:absolute;transform:translate(-50%,-50%);transition:transform .2s}
-.orbit:hover{transform:translate(-50%,-50%) scale(1.1)}
-.orbit img,.icon{border-radius:24%;filter:drop-shadow(0 1px 3px #0004)}
+.orbit{position:absolute;transform:translate(-50%,-50%);border-radius:24%;background:var(--hero)}
+.orbit img{border-radius:24%;filter:saturate(.85);opacity:.65;transition:opacity .2s,filter .2s}
+.orbit:hover img,.orbit:focus-visible img{filter:none;opacity:1}
+.icon{border-radius:24%;filter:drop-shadow(0 1px 3px #0004)}
 
 /* Apps */
 main{padding-top:64px;padding-bottom:40px}
@@ -99,4 +100,4 @@ footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:28px;padding-bottom:
   .app:has(.none){padding-bottom:22px}
   .add .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit img{transition:none}}

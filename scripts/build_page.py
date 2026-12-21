@@ -219,7 +219,7 @@ def app_card(app):
 
 def orbit(apps):
     """The apps' icons in a circle around the QR code."""
-    size = min(16, 190 / max(len(apps), 1))  # percent of the circle's box
+    size = min(11, 170 / max(len(apps), 1))  # percent of the circle's box
     html = []
     for number, app in enumerate(apps):
         angle = 2 * math.pi * (number + 0.5) / len(apps) - math.pi / 2
