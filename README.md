@@ -22,7 +22,7 @@ not your cup of tea.
 1. Install [F-Droid](https://f-droid.org) (or Droid-ify, Neo Store, …).
 2. On the phone, open
    [this link](https://fdroid.link/#https://ljlies.github.io/LjL-Droid/repo?fingerprint=A54E24739F3816E0BDD8DCBF87FB3B72E744462E4E4E8DE1A5914713F6190DE0),
-   or scan the QR code at <https://ljlies.github.io/LjL-Droid/repo/> from another screen.
+   or scan the QR code at <https://ljlies.github.io/LjL-Droid/> from another screen.
    F-Droid asks to add the repository.
 3. Find the apps in F-Droid and install them. Updates are then offered like any other app's.
 

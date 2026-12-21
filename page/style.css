@@ -1,0 +1,102 @@
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bg:#fff; --ink:#132a2c; --soft:#48605f; --link:#0a6169;
+  --hero:#b9ecec; --hero-ink:#0d3b40; --ring:#8fd6d6; --on-button:#fff; --frame:#1b2526;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0e1415; --ink:#e4eeee; --soft:#a9bcbb; --link:#8edbdf;
+  --hero:#0c3236; --hero-ink:#b9ecec; --ring:#1d565b; --on-button:#0c3236; --frame:#3c4a4b;
+}}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,Roboto,system-ui,sans-serif}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:var(--link)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:8px}
+h2{font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+code{font:15px/1.5 ui-monospace,"Roboto Mono",monospace;overflow-wrap:anywhere}
+.wrap{max-width:1140px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+
+/* Header */
+header{background:var(--hero);color:var(--hero-ink);overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:48px;padding-bottom:48px}
+h1{margin:0 0 28px}
+h1 img{width:100%;max-width:500px}
+.intro p{margin:0 0 16px;max-width:52ch}
+.intro .lead{font-size:21px;line-height:1.45;font-weight:500}
+.intro .actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 0}
+.button{display:inline-block;padding:13px 26px;border-radius:99px;border:2px solid var(--hero-ink);background:var(--hero-ink);color:var(--on-button);font-weight:650;text-decoration:none}
+.button.quiet{background:none;color:var(--hero-ink)}
+.button:hover{text-decoration:underline}
+
+/* The QR code, with the apps around it */
+.scene{position:relative;width:100%;max-width:500px;aspect-ratio:1;justify-self:center}
+.rings{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ring);stroke-width:.5}
+.qr{position:absolute;inset:27%;display:flex;flex-direction:column;justify-content:center;background:#fff;color:#0d3b40;border-radius:12%;padding:3% 3% 2%;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.3}
+.qr svg{width:86%;margin:0 auto 4px}
+.orbit{position:absolute;transform:translate(-50%,-50%);transition:transform .2s}
+.orbit:hover{transform:translate(-50%,-50%) scale(1.1)}
+.orbit img,.icon{border-radius:24%;filter:drop-shadow(0 1px 3px #0004)}
+
+/* Apps */
+main{padding-top:64px;padding-bottom:40px}
+.note{margin:0 0 28px;color:var(--soft);max-width:66ch}
+.app{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr) 250px;gap:0 32px;margin:0 0 24px;padding:0 44px 0 36px;border-radius:32px;background:var(--tint);overflow:hidden;scroll-margin-top:16px;--tint:var(--tint-light);--accent:var(--accent-light)}
+.app .icon{width:104px;margin-top:36px}
+.text{padding:36px 0 32px}
+.app h3{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 6px}
+.app h3 a{color:inherit;text-decoration:none}
+.app h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.app:hover h3 a,.app:hover .more{text-decoration:underline}
+.app h3 a:focus-visible{outline:none}
+.app:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+.beta{display:inline-block;vertical-align:middle;margin-left:10px;padding:3px 11px;border-radius:99px;background:var(--accent);color:var(--tint);font-size:14px;font-weight:650;letter-spacing:0}
+.summary{font-size:19px;line-height:1.4;font-weight:600;color:var(--accent);margin:0 0 12px}
+.text p,.text ul{margin:0 0 10px;max-width:60ch}
+.text ul{padding-left:20px}
+.text .more{margin:16px 0 0;font-weight:650;color:var(--accent)}
+.shot{position:relative;margin-top:36px;min-height:290px}
+.shot img{position:absolute;top:0;left:0;width:100%;border:6px solid var(--frame);border-radius:30px}
+.shot.none{overflow:visible}
+.shot.none img{border:0;width:150%;max-width:none;border-radius:24%;top:20px;opacity:.9}
+@media(prefers-color-scheme:dark){.app{--tint:var(--tint-dark);--accent:var(--accent-dark)}}
+
+/* Adding the repository */
+.add{background:var(--hero);color:var(--hero-ink);margin-top:40px;padding:56px 0}
+.add .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px 56px}
+.add h2{grid-column:1/-1}
+.add a{color:inherit;font-weight:650}
+ol{margin:0;padding-left:22px}
+li{margin-bottom:6px}
+dl{margin:0}
+dt{font-weight:650}
+dd{margin:0 0 14px}
+footer{display:flex;flex-wrap:wrap;gap:8px 28px;padding-top:28px;padding-bottom:40px}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);gap:36px;padding-top:32px;padding-bottom:36px}
+  .scene{max-width:420px}
+  .rings path{display:none}
+  .app{grid-template-columns:72px minmax(0,1fr) 200px;gap:0 20px;padding:0 24px}
+  .app .icon{width:72px;margin-top:28px}
+  .text{padding:28px 0 24px}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .intro .lead{font-size:19px}
+  main{padding-top:44px}
+  .app{grid-template-columns:60px minmax(0,1fr);gap:0 16px;padding:24px 20px 0;border-radius:28px}
+  .app .icon{width:60px;margin:0}
+  .text{display:contents}
+  .app h3{font-size:25px;align-self:center;margin:0}
+  .text>:not(h3){grid-column:1/-1}
+  .text .summary{font-size:18px;margin-top:14px}
+  .shot{grid-column:1/-1;justify-self:center;width:230px;height:300px;min-height:0;margin-top:22px}
+  .shot.none{display:none}
+  .app:has(.none){padding-bottom:22px}
+  .add .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orbit{transition:none}}
