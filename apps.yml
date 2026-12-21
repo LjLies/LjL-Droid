@@ -14,6 +14,7 @@
 apps:
   - repo: LjLies/EarthPing
   - repo: LjLies/WakeBridge
+    screenshot_dark: 5
   - repo: LjLies/TrasportaMi
     screenshot_dark: 4
   - repo: LjLies/Keyfob

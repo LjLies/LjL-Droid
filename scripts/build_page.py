@@ -152,7 +152,8 @@ def save(source, target, width):
 
 
 def read_apps(site):
-    """The apps in apps.yml's order, those with a normal release first, with images saved."""
+    """The apps, with their images saved: those with a normal release first, and in each group the
+    most recently updated first."""
     packages = json.loads((REPO / "index-v2.json").read_text())["packages"]
     by_source = {p["metadata"].get("sourceCode", "").lower(): p for p in packages.values()}
     apps = []
@@ -172,7 +173,7 @@ def read_apps(site):
         chosen = {}
         for key, name in (("screenshot", "screenshot"), ("screenshot_dark", "screenshot-dark")):
             wanted = str(entry[key]) if key in entry else None
-            if wanted and wanted not in shots:
+            if shots and wanted and wanted not in shots:
                 print(f"::warning::{entry['repo']}: no screenshot named {wanted} ({key})")
             path = shots.get(wanted)
             if not path and key == "screenshot" and shots:
@@ -190,9 +191,10 @@ def read_apps(site):
             "colours": colours(icon),
             "beta": all("Beta" in v.get("releaseChannels", [])
                         for v in package["versions"].values()),
+            "updated": metadata["lastUpdated"],
             **chosen,
         })
-    return sorted(apps, key=lambda app: app["beta"])
+    return sorted(apps, key=lambda app: (app["beta"], -app["updated"]))
 
 
 def app_card(app):

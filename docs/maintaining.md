@@ -29,7 +29,8 @@ in [`config.yml`](../config.yml), kept by hand: update it when an app is added o
 The page at <https://ljlies.github.io/LjL-Droid/> is made from [`page/`](../page) by
 [`scripts/build_page.py`](../scripts/build_page.py) at each deployment. The apps' names, summaries,
 descriptions (their beginning), icons and screenshots come from their fastlane metadata, and the
-Beta marks from their releases. Only the choice of screenshot is made here (`screenshot:` in
+Beta marks from their releases. The apps with a normal release come first, then those in beta, each
+group with the latest update first. Only the choice of screenshot is made here (`screenshot:` in
 `apps.yml`).
 
 ## Adding an app
