@@ -11,7 +11,8 @@ There is no server: GitHub Actions builds the repository and GitHub Pages serves
    release key.
 2. Every hour, [`publish.yml`](../.github/workflows/publish.yml) downloads the newest signed APKs
    from those releases ([`scripts/fetch_releases.py`](../scripts/fetch_releases.py)), along with
-   the app's fastlane metadata (descriptions, changelogs, screenshots) from its newest release.
+   the app's fastlane metadata (descriptions, changelogs, screenshots) from its newest release
+   (a beta offered next to a normal release adds only its own changelog).
    It then builds and signs the F-Droid index with `fdroid update` and deploys it to GitHub
    Pages. When nothing changed, it stops before deploying.
 3. F-Droid on the phones checks the repository and offers the update.
