@@ -97,8 +97,12 @@ jobs:
           cp -r repo site/repo
           [ -d archive ] && cp -r archive site/archive
           echo "$STATE" > site/state.txt
-          # fdroid's own page, with the QR code and "add repository" link, is repo/index.html
-          echo '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=repo/"><a href="repo/">LjL-Droid</a>' > site/index.html
+          # The landing page. fdroid's own, with just the QR code and link, stays at repo/index.html:
+          # if the landing page can't be built, forward there rather than hold back the apps' updates.
+          if ! python scripts/build_page.py site; then
+            echo "::error::The landing page couldn't be built."
+            echo '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=repo/"><a href="repo/">LjL-Droid</a>' > site/index.html
+          fi
           {
             echo "### Add to F-Droid"
             grep -o 'https://fdroid.link/[^"]*' repo/index.html | head -1

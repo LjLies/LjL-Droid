@@ -7,15 +7,23 @@
 #   keep_prereleases:  how many of the newest pre-releases to offer, on F-Droid's Beta channel
 #          (default 1). Only pre-releases with a versionCode above the newest normal release's
 #          count. While an app has only pre-releases, none of them is suggested.
+#   screenshot, screenshot_dark:  which of the app's phone screenshots the landing page shows in
+#          the light and dark themes: file name without extension (default: the first, in both)
 #
 # Private repositories need the APPS_TOKEN secret (see docs/maintaining.md).
 apps:
   - repo: LjLies/EarthPing
   - repo: LjLies/WakeBridge
+    screenshot_dark: 5
   - repo: LjLies/TrasportaMi
+    screenshot_dark: 4
   - repo: LjLies/Keyfob
+    screenshot: 2-alarm
+    screenshot_dark: 6-alarm-dark
   - repo: LjLies/CheckLater
+    screenshot_dark: 5
   - repo: LjLies/YourStar
+    screenshot_dark: 2
   - repo: LjLies/InnerSpeech
   # Not published yet. To add it, uncomment this line and restore
   # metadata/io.github.ljlies.fryerclock.yml from Git history.

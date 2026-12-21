@@ -27,11 +27,19 @@ go to the archive repository.
 The repository's description (shown on the repository page and in F-Droid) is `repo_description`
 in [`config.yml`](../config.yml), kept by hand: update it when an app is added or leaves beta.
 
+The page at <https://ljlies.github.io/LjL-Droid/> is made from [`page/`](../page) by
+[`scripts/build_page.py`](../scripts/build_page.py) at each deployment. The apps' names, summaries,
+descriptions (their beginning), icons and screenshots come from their fastlane metadata, and the
+Beta marks from their releases. The apps with a normal release come first, then those in beta, each
+group with the latest update first. Only the choice of screenshot is made here (`screenshot:` in
+`apps.yml`).
+
 ## Adding an app
 
 1. Give the app the same signing and release steps as the others.
    [app-guidelines.md](app-guidelines.md) has the rules shared by all the apps.
-2. Add its repository to [`apps.yml`](../apps.yml).
+2. Add its repository to [`apps.yml`](../apps.yml), with the screenshots for the landing page if
+   the first one isn't the best.
 3. Add `metadata/<applicationId>.yml`, copying an existing one. Its `Name`, `Summary` and
    `Description` are only a fallback: when the app's release has its own
    `fastlane/metadata/android/` texts, those are used instead, in all their languages.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 6 1164 432" role="img" aria-label="LjL-Droid">
+  <!-- "LjL" redraws LjL's handwritten GitHub avatar as a line of constant width; "Droid" is drawn to match. -->
+  <style>g{stroke:#0d3b40}@media(prefers-color-scheme:dark){g{stroke:#b9ecec}}</style>
+  <g fill="none" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 163C104 146 172 82 164 44C158 16 118 34 106 84C94 138 92 214 34 272C78 244 118 270 150 268C194 264 218 226 236 188C222 254 206 318 190 372C180 412 152 428 146 402C140 372 186 326 226 288C290 226 382 134 384 82C384 48 350 56 344 98C336 164 322 246 268 294C312 270 346 304 384 300C412 296 430 280 444 260"/>
+    <path d="M243 140v.1" stroke-width="34"/>
+    <g transform="translate(560 0) skewX(-10)">
+      <path d="M0 62V268H42C112 268 146 226 146 165C146 104 112 62 42 62ZM204 268V160M204 206C208 176 232 158 262 160M390 214a53 54 0 1 1-106 0a53 54 0 1 1 106 0ZM444 160V268M604 214a53 54 0 1 1-106 0a53 54 0 1 1 106 0ZM604 48V268"/>
+      <path d="M444 102v.1" stroke-width="34"/>
+    </g>
+  </g>
+</svg>

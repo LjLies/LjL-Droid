@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LjL-Droid</title>
+<meta name="description" content="F-Droid repository with LjL's Android apps: {{names}}.">
+<meta property="og:title" content="LjL-Droid">
+<meta property="og:description" content="F-Droid repository with LjL's Android apps: {{names}}.">
+<meta property="og:image" content="https://ljlies.github.io/LjL-Droid/repo/icons/icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#b9ecec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c3236" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="repo/icons/icon.png">
+<link rel="stylesheet" href="page/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <div class="intro">
+      <h1><img src="page/wordmark.svg" alt="LjL-Droid" width="1164" height="432"></h1>
+      <p class="lead">An F-Droid repository with LjL's Android apps. Add it once, and they install and update from F-Droid, Droid-ify or Neo Store like any other app.</p>
+      <p>The apps are made with the help of AI, which opened up many new possibilities. If you are allergic to that, this repository is probably not your cup of tea.</p>
+      <p class="actions"><a class="button" href="{{link}}">Add to F-Droid</a> <a class="button quiet" href="#apps">See the apps</a></p>
+    </div>
+    <div class="scene">
+      <svg class="rings" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="53"/><path d="M50-18a68 68 0 0 1 0 136M50-36a86 86 0 0 1 0 172"/></svg>
+      <a class="qr" href="{{link}}">{{qr}}<span>Scan with your phone</span></a>
+      {{orbit}}
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="apps">
+  <h2>The apps</h2>
+  {{beta_note}}
+{{apps}}
+</main>
+
+<section class="add">
+  <div class="wrap">
+    <h2>Adding the repository</h2>
+    <ol>
+      <li>Install <a href="https://f-droid.org">F-Droid</a>, Droid-ify or Neo Store on the phone.</li>
+      <li>On the phone, open <a href="{{link}}">this link</a>. From a computer, scan the QR code above instead.</li>
+      <li>Confirm, then find the apps in F-Droid and install them.</li>
+    </ol>
+    <dl>
+      <dt>Repository address</dt><dd><code>{{address}}</code></dd>
+      <dt>Signing key fingerprint (SHA-256)</dt><dd><code>{{fingerprint}}</code></dd>
+    </dl>
+  </div>
+</section>
+
+<footer class="wrap"><a href="https://github.com/LjLies/LjL-Droid">LjL-Droid on GitHub</a> <a href="https://github.com/LjLies">LjL's GitHub profile</a></footer>
+</body>
+</html>
