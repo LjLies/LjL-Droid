@@ -12,6 +12,10 @@ metadata/<applicationId>/<locale>/, where `fdroid update` picks it up. When the 
 texts there, the Name, Summary and Description in metadata/<applicationId>.yml are dropped for the
 build (see use_fastlane_texts): fdroidserver would otherwise let them override the app's texts in
 every language. So they only serve as a fallback for an app whose release has no fastlane texts.
+A pre-release offered next to normal releases only adds its own changelog to those texts.
+
+F-Droid's "What's new" comes from those changelogs, but fdroidserver only reads them for versions
+listed under Builds in metadata/<applicationId>.yml, so add_changelog_builds lists them there.
 
 GitHub pre-releases are offered too, but never as the suggested version: CurrentVersionCode is set
 to the newest normal release (or to 0 while an app has only pre-releases), and fdroid update puts
@@ -50,9 +54,12 @@ def releases(repo):
         return json.load(response)
 
 
-def copy_fastlane_metadata(repo, tag, apk):
-    """Copy fastlane/metadata/android/ at `tag` into metadata/<applicationId>/."""
-    app_id = common.get_apk_id(str(apk))[0]
+def copy_fastlane_metadata(repo, tag, apk, changelog_only=False):
+    """Copy fastlane/metadata/android/ at `tag` into metadata/<applicationId>/.
+
+    With changelog_only, copy just the changelog of the APK's own version, in every language.
+    """
+    app_id, version_code, _ = common.get_apk_id(str(apk))
     target = Path("metadata") / app_id
     prefix = "fastlane/metadata/android/"
     copied = 0
@@ -66,12 +73,16 @@ def copy_fastlane_metadata(repo, tag, apk):
         relative = Path(path[len(prefix):])
         if relative.is_absolute() or ".." in relative.parts:
             continue
+        if changelog_only and relative.parts[1:] != ("changelogs", f"{version_code}.txt"):
+            continue
         destination = target / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(archive.extractfile(member).read())
         copied += 1
     if copied:
-        print(f"{repo} {tag}: {copied} fastlane metadata files")
+        kind = "changelog" if changelog_only else "metadata"
+        print(f"{repo} {tag}: {copied} fastlane {kind} files")
+    if copied and not changelog_only:
         use_fastlane_texts(app_id, target)
 
 
@@ -97,6 +108,25 @@ def suggest(app_id, version_code):
     if "CurrentVersionCode" in (yaml.safe_load(text) or {}):
         return
     metadata.write_text(text.rstrip("\n") + f"\n\nCurrentVersionCode: {version_code}\n")
+
+
+def add_changelog_builds(app_id, version_codes):
+    """List the versions with a changelog under Builds in metadata/<id>.yml (this build's copy).
+
+    Versions without one are left out: fdroidserver would give the newest of them the suggested
+    version's changelog. It also lowers the number of versions kept out of the archive to the
+    number of Builds, unless ArchivePolicy is set, so that is set to config.yml's archive_older.
+    """
+    metadata = Path("metadata") / f"{app_id}.yml"
+    changelogs = (Path("metadata") / app_id).glob("*/changelogs/*.txt")
+    with_changelog = version_codes & {int(f.stem) for f in changelogs if f.stem.isdecimal()}
+    data = yaml.safe_load(metadata.read_text()) or {}
+    if not with_changelog or "Builds" in data:
+        return
+    config = yaml.safe_load(Path("config.yml").read_text())
+    data.setdefault("ArchivePolicy", config["archive_older"])
+    data["Builds"] = [{"versionCode": code} for code in sorted(with_changelog)]
+    metadata.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
 
 
 def wanted(asset):
@@ -150,9 +180,11 @@ def main():
         found = 0
         app_id = None
         suggested = 0  # versionCode of the newest normal release; 0 while there's none
+        version_codes = set()  # of every APK offered
         for release in normal:
             apks = download(repo, release, sources)
             found += 1
+            version_codes.update(common.get_apk_id(str(apk))[1] for apk in apks)
             if release is normal[0]:
                 # Texts and screenshots come from the newest normal release
                 copy_fastlane_metadata(repo, release["tag_name"], apks[0])
@@ -177,11 +209,15 @@ def main():
             taken += 1
             found += 1
             app_id = app_id or pre_id
-            if not normal and taken == 1:
-                copy_fastlane_metadata(repo, release["tag_name"], apks[0])
+            version_codes.update(common.get_apk_id(str(apk))[1] for apk in apks)
+            # Everything from the newest pre-release if there's no normal release, or else just
+            # its changelog
+            copy_fastlane_metadata(repo, release["tag_name"], apks[0],
+                                   changelog_only=bool(normal) or taken > 1)
 
         if app_id:
             suggest(app_id, suggested)
+            add_changelog_builds(app_id, version_codes)
         else:
             print(f"::notice::{repo}: no release with a signed APK yet")
 
