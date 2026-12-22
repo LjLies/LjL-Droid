@@ -18,7 +18,7 @@ F-Droid's "What's new" comes from those changelogs, but fdroidserver only reads 
 listed under Builds in metadata/<applicationId>.yml, so add_changelog_builds lists them there.
 
 GitHub pre-releases are offered too, but never as the suggested version: CurrentVersionCode is set
-to the newest normal release (or to 0 while an app has only pre-releases), and fdroid update puts
+to the highest-numbered normal release (or to 0 while an app has only pre-releases), and fdroid update puts
 anything above it in the Beta channel, which phones only install with F-Droid's "unstable
 updates" setting on. A pre-release is offered only while its versionCode is above the suggested
 one, so it works with apps that number betas and normal releases on parallel tracks (EarthPing:
@@ -28,6 +28,7 @@ one, so it works with apps that number betas and normal releases on parallel tra
 import io
 import json
 import os
+import re
 import sys
 import tarfile
 import urllib.request
@@ -139,6 +140,11 @@ def add_changelog_builds(app_id, version_codes):
     metadata.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
 
 
+def version(release):
+    """The numbers in a release's tag, to sort by: v0.10.1 is (0, 10, 1)."""
+    return tuple(int(number) for number in re.findall(r"\d+", release["tag_name"]))
+
+
 def wanted(asset):
     """Release APKs only: a debug build can't update a release-signed install."""
     name = asset["name"].lower()
@@ -184,7 +190,9 @@ def main():
             continue
         published = [r for r in published if any(wanted(a) for a in r["assets"])]
         published.sort(key=lambda r: r["published_at"], reverse=True)
-        normal = [r for r in published if not r["prerelease"]][:keep]
+        # By version, not date: a 0.6.2 published after 0.7.0 doesn't take its place.
+        normal = sorted((r for r in published if not r["prerelease"]), key=version, reverse=True)
+        normal = normal[:keep]
         pre = [r for r in published if r["prerelease"]]
 
         found = 0
