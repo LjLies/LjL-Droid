@@ -21,8 +21,9 @@ The apps aren't rebuilt here: the repository ships exactly the APKs from the rel
 metadata ([`metadata/`](../metadata)) only accepts APKs signed with LjL's release key
 (`AllowedAPKSigningKeys`), so a debug build or anyone else's APK can't get in.
 
-The newest 3 releases of each app are offered (`keep:` in [`apps.yml`](../apps.yml)). Older ones
-go to the archive repository.
+The newest 3 normal releases of each app are offered, plus the newest 2 betas that are ahead of
+them (`keep:` and `keep_prereleases:` in [`apps.yml`](../apps.yml)). Older ones stay on GitHub.
+GitHub Pages sites can be at most 1 GB, so mind the size of the APKs before raising these.
 
 The repository's description (shown on the repository page and in F-Droid) is `repo_description`
 in [`config.yml`](../config.yml), kept by hand: update it when an app is added or leaves beta.

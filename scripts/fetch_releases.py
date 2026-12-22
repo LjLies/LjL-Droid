@@ -110,12 +110,24 @@ def suggest(app_id, version_code):
     metadata.write_text(text.rstrip("\n") + f"\n\nCurrentVersionCode: {version_code}\n")
 
 
+def keep_out_of_archive(app_id, count):
+    """Set ArchivePolicy in metadata/<id>.yml (this build's copy) to the number of versions offered.
+
+    fdroidserver counts betas and normal releases together, so with one number for every app a
+    beta would push a normal release into the archive.
+    """
+    metadata = Path("metadata") / f"{app_id}.yml"
+    data = yaml.safe_load(metadata.read_text()) or {}
+    data.setdefault("ArchivePolicy", count)
+    metadata.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+
+
 def add_changelog_builds(app_id, version_codes):
     """List the versions with a changelog under Builds in metadata/<id>.yml (this build's copy).
 
     Versions without one are left out: fdroidserver would give the newest of them the suggested
     version's changelog. It also lowers the number of versions kept out of the archive to the
-    number of Builds, unless ArchivePolicy is set, so that is set to config.yml's archive_older.
+    number of Builds, unless ArchivePolicy is set (see keep_out_of_archive).
     """
     metadata = Path("metadata") / f"{app_id}.yml"
     changelogs = (Path("metadata") / app_id).glob("*/changelogs/*.txt")
@@ -123,8 +135,6 @@ def add_changelog_builds(app_id, version_codes):
     data = yaml.safe_load(metadata.read_text()) or {}
     if not with_changelog or "Builds" in data:
         return
-    config = yaml.safe_load(Path("config.yml").read_text())
-    data.setdefault("ArchivePolicy", config["archive_older"])
     data["Builds"] = [{"versionCode": code} for code in sorted(with_changelog)]
     metadata.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
 
@@ -190,12 +200,11 @@ def main():
                 copy_fastlane_metadata(repo, release["tag_name"], apks[0])
                 app_id, suggested, _ = common.get_apk_id(str(apks[0]))
 
-        # The newest pre-releases above the suggested versionCode (by default just one: betas
-        # can be big, and someone testing only needs the latest). Older ones are tried in turn,
-        # newest first, until one qualifies or `keep_prereleases` have been taken.
+        # The newest pre-releases above the suggested versionCode. Older ones are tried in
+        # turn, newest first, until `keep_prereleases` have been taken.
         taken = 0
         for release in pre:
-            if taken >= int(app.get("keep_prereleases", 1)):
+            if taken >= int(app.get("keep_prereleases", 2)):
                 break
             apks = download(repo, release, sources)
             pre_id, version_code, _ = common.get_apk_id(str(apks[0]))
@@ -217,6 +226,7 @@ def main():
 
         if app_id:
             suggest(app_id, suggested)
+            keep_out_of_archive(app_id, len(version_codes))
             add_changelog_builds(app_id, version_codes)
         else:
             print(f"::notice::{repo}: no release with a signed APK yet")

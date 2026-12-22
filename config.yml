@@ -13,7 +13,8 @@ repo_description: >-
 repo_icon: icon.png
 archive_icon: icon.png
 
-# Older versions than this many per app go to the archive repository.
+# Older versions than this many per app go to the archive repository. fetch_releases.py overrides it
+# for each app, so that every version it downloads stays in the main one.
 archive_older: 3
 
 repo_keyalias: repo
