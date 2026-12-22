@@ -25,7 +25,8 @@ The newest 3 releases of each app are offered (`keep:` in [`apps.yml`](../apps.y
 go to the archive repository.
 
 The repository's description (shown on the repository page and in F-Droid) is `repo_description`
-in [`config.yml`](../config.yml), kept by hand: update it when an app is added or leaves beta.
+in [`config.yml`](../config.yml). Neither it nor the README names the apps: both point to the page
+below, which lists them by itself.
 
 The page at <https://ljlies.github.io/LjL-Droid/> is made from [`page/`](../page) by
 [`scripts/build_page.py`](../scripts/build_page.py) at each deployment. The apps' names, summaries,
@@ -43,7 +44,8 @@ group with the latest update first. Only the choice of screenshot is made here (
 3. Add `metadata/<applicationId>.yml`, copying an existing one. Its `Name`, `Summary` and
    `Description` are only a fallback: when the app's release has its own
    `fastlane/metadata/android/` texts, those are used instead, in all their languages.
-4. Add it to the table in the README and to `repo_description` in `config.yml`.
+
+The landing page then lists the app by itself.
 
 ## Secrets
 
