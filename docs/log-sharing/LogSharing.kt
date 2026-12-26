@@ -9,7 +9,7 @@ package io.github.ljlies.reference
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -25,13 +25,11 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -52,7 +50,6 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import kotlin.math.roundToInt
 
 /** [status]: whatever else the app shows here, above the log. [log]: newest first. */
 @Composable
@@ -85,20 +82,16 @@ fun DiagnosticsScreen(status: String, log: List<String>, onBack: () -> Unit, onS
 /** A kind of private data. [adds]: what turning it on adds, the same whether it's [on] or off. */
 data class Private(val title: String, val adds: String, val on: Boolean)
 
-data class Group(val name: String, val included: Boolean)
-
-data class Entry(val title: String, val time: String, val included: Boolean)
-
 /**
- * [about]: what the file holds and what it tells about the user. An empty list, or a [total] of 0,
- * leaves its part out. [onText] is null for data that is shared only as a file.
+ * [about]: what the file holds and what it tells about the user. [private]: empty if there is
+ * nothing to choose. [own]: choices that only this app needs, such as [ItemRow]s; most apps have
+ * none. [count]: how many of those are shared. [onText] is null for data shared only as a file.
  */
 @Composable
 fun ShareScreen(
-    title: String, about: String, private: List<Private>, last: Int, total: Int, groups: List<Group>, entries: List<Entry>,
-    count: String?, canShare: Boolean, onBack: () -> Unit,
-    onPrivate: (Private) -> Unit, onLast: (Int) -> Unit, onGroup: (Group) -> Unit, onEntry: (Entry) -> Unit,
+    title: String, about: String, private: List<Private>, onPrivate: (Private) -> Unit, onBack: () -> Unit,
     onFile: () -> Unit, onText: (() -> Unit)?,
+    canShare: Boolean = true, count: String? = null, own: @Composable ColumnScope.() -> Unit = {},
 ) {
     Scaffold(
         topBar = { BackBar(title, onBack) },
@@ -117,11 +110,9 @@ fun ShareScreen(
             }
         },
     ) { padding ->
-        // List items have side margins of their own: the rest is given the same ones
         Column(Modifier.padding(padding).fillMaxSize().verticalScroll(rememberScrollState())) {
-            val margin = Modifier.padding(horizontal = 16.dp)
             Text(
-                about, margin.padding(vertical = 8.dp),
+                about, Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             for (p in private) ListItem(
@@ -130,32 +121,22 @@ fun ShareScreen(
                 supportingContent = { Text(p.adds) },
                 trailingContent = { Switch(checked = p.on, onCheckedChange = null) },
             ) { Text(p.title) }
-            if (total > 0) {
-                Text(
-                    if (last < total) "The last $last of $total steps" else "All $total steps",
-                    margin.padding(top = 8.dp), style = MaterialTheme.typography.bodyLarge,
-                )
-                Slider(value = last.toFloat(), onValueChange = { onLast(it.roundToInt()) }, valueRange = 1f..total.toFloat(), modifier = margin)
-            }
-            if (groups.isNotEmpty()) {
-                Heading("Categories", margin.padding(top = 16.dp, bottom = 4.dp))
-                FlowRow(margin, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    for (g in groups) FilterChip(selected = g.included, onClick = { onGroup(g) }, label = { Text(g.name) })
-                }
-            }
-            if (entries.isNotEmpty()) Heading("Notes", margin.padding(top = 16.dp, bottom = 4.dp))
-            for (e in entries) ListItem(
-                onClick = { onEntry(e) },
-                modifier = Modifier.semantics { role = Role.Checkbox; toggleableState = ToggleableState(e.included) },
-                supportingContent = { Text(e.time) },
-                leadingContent = { Checkbox(checked = e.included, onCheckedChange = null) },
-            ) { Text(e.title) }
+            own()
         }
     }
 }
 
+/** A single thing the log is about, which the user can leave out by unticking it. */
 @Composable
-private fun Heading(text: String, modifier: Modifier) =
+fun ItemRow(title: String, time: String, included: Boolean, onChange: (Boolean) -> Unit) = ListItem(
+    onClick = { onChange(!included) },
+    modifier = Modifier.semantics { role = Role.Checkbox; toggleableState = ToggleableState(included) },
+    supportingContent = { Text(time) },
+    leadingContent = { Checkbox(checked = included, onCheckedChange = null) },
+) { Text(title) }
+
+@Composable
+fun Heading(text: String, modifier: Modifier) =
     Text(text, modifier.semantics { heading() }, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
 
 @OptIn(ExperimentalMaterial3Api::class)
