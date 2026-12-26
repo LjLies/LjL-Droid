@@ -55,8 +55,18 @@ The same rules as for store texts apply: no selling, say each thing once.
 For every app with a log, diagnostics or timings (an app without one needn't add it). The screens
 below are to be the same in every app, as if they came from one library: the same parts, in the
 same places and order, with the same words. Only what the log holds, and the choices that follow
-from it, are the app's own. Where this section is silent, do what InnerSpeech does; don't invent
-another layout.
+from it, are the app's own.
+
+![The Diagnostics screen, the question before clearing, and the Share screen with all its parts](log-sharing/screens.png)
+
+The picture is at
+<https://raw.githubusercontent.com/LjLies/LjL-Droid/main/docs/log-sharing/screens.png>, and the
+Compose code that draws it is beside it, in
+[`LogSharing.kt`](https://raw.githubusercontent.com/LjLies/LjL-Droid/main/docs/log-sharing/LogSharing.kt).
+Look at the picture before changing these screens in an app, and compare a screenshot of the app
+with it afterwards: apart from the theme's colours and the parts the app doesn't need, they should
+look the same. Compose apps start from that code. Where this section is silent, follow the picture;
+don't invent another layout.
 
 Use Material 3 components with their default shapes, sizes and text styles, and the theme's
 colours: from `androidx.compose.material3`, or the `Widget.Material3` styles of Material
