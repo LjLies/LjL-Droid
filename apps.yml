@@ -25,6 +25,8 @@ apps:
   - repo: LjLies/YourStar
     screenshot_dark: 2
   - repo: LjLies/InnerSpeech
+  - repo: LjLies/Aiutami
+    screenshot_dark: 4
   # Not published yet. To add it, uncomment this line and restore
   # metadata/io.github.ljlies.fryerclock.yml from Git history.
   # - repo: LjLies/fryer-clock
