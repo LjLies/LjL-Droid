@@ -1,0 +1,17 @@
+Categories:
+  - Navigation
+  - Sports & Health
+License: GPL-3.0-or-later
+AuthorName: LjL
+SourceCode: https://github.com/LjLies/Aiutami
+IssueTracker: https://github.com/LjLies/Aiutami/issues
+Changelog: https://github.com/LjLies/Aiutami/releases
+AntiFeatures:
+  NonFreeNet:
+    en-US: Gets live crowding from the online services of regions, health agencies and hospitals, from Microsoft's servers (Lazio's Power BI report) and from prontosoccorsi.it, which are non-free.
+
+# Name, summary, description and screenshots come from the app's fastlane/metadata/android/
+# (see scripts/fetch_releases.py).
+
+# Only APKs signed with LjL's release key (CN=LjL) are published.
+AllowedAPKSigningKeys: d89130456f9839955a2ea4ba5999cb0fffd881c3933142803b950b8ee8bbf549
