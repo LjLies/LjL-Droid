@@ -7,22 +7,8 @@ SourceCode: https://github.com/LjLies/WakeBridge
 IssueTracker: https://github.com/LjLies/WakeBridge/issues
 Changelog: https://github.com/LjLies/WakeBridge/releases
 
-# Used only until a WakeBridge release has its own fastlane/metadata/android/ texts, which then
-# take over (scripts/fetch_releases.py ignores these). They can be removed after that release.
-Name: WakeBridge
-Summary: An alarm that wakes you after a set amount of actual sleep
-Description: |-
-  WakeBridge counts the time you actually sleep, using Gadgetbridge and a watch or band that
-  reports when you fall asleep and wake up (for example Amazfit/Mi Band, Zepp OS and Xiaomi
-  devices), and rings the alarm once you've slept as long as you set. Brief awakenings pause
-  the count.
-
-  * Separate settings for naps and nights, with a timeline of the day.
-  * Nights never ring later than the night's end.
-  * A fail-safe alarm, and a backup that rings the phone if the watch hasn't reported you
-    awake a few minutes after the alarm.
-
-  Requires Gadgetbridge.
+# Name, summary, description and screenshots come from the app's fastlane/metadata/android/
+# (see scripts/fetch_releases.py).
 
 # Only APKs signed with LjL's release key (CN=LjL) are published.
 AllowedAPKSigningKeys: d89130456f9839955a2ea4ba5999cb0fffd881c3933142803b950b8ee8bbf549
